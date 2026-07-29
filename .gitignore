@@ -9,6 +9,9 @@ dist/
 venv/
 env/
 
+# Benchmark scratch files
+.bench.log
+
 # Testing / coverage
 .pytest_cache/
 .coverage
@@ -20,5 +23,6 @@ htmlcov/
 
 # OS
 .DS_Store
-# Claude Code local config
+
+# Local tooling config
 .claude/

@@ -1,0 +1,27 @@
+# Not a distributable package — just scripts. This file only configures pytest.
+
+[tool.pytest.ini_options]
+# Modules are listed one by one so --doctest-modules picks up their doctests
+# without also collecting benchmarks/ or scripts/.
+testpaths = [
+    "tests",
+    "analytics.py",
+    "cli.py",
+    "decorators.py",
+    "parser.py",
+    "patterns.py",
+    "pipeline.py",
+    "reader.py",
+]
+pythonpath = [".", "tests"]
+addopts = "--doctest-modules -q"
+
+# `pytest --cov` then measures the seven modules and nothing else.
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "benchmarks/*",
+    "scripts/*",
+    ".venv/*",
+]
